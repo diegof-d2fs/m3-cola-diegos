@@ -112,7 +112,7 @@ O texto entre aspas é a fala sugerida. As indicações entre colchetes são ori
 
 **FALA**
 
-"No C6 trocamos o `redirect_uri` por um endereço de atacante: o Keycloak recusa, porque compara com a URI exata cadastrada; um curinga reabriria o risco de roubo do `code`. No C7 ligamos a detecção de força bruta e tentamos seis senhas erradas seguidas: depois de cinco falhas a conta é bloqueada, e aí até a senha certa é recusada, com a mesma mensagem genérica. A mensagem é sempre igual para não permitir enumerar usuários. O bloqueio é defesa, mas também pode ser usado para negar serviço a contas alheias, e a RFC 9700 desaconselha o login por senha direta, o ROPC."
+"No C6 trocamos o `redirect_uri` por um endereço de atacante: o Keycloak recusa, porque compara com a URI exata cadastrada; ao testar temporariamente um curinga, o `code` foi redirecionado para esse endereço. No C7 ligamos a detecção de força bruta e tentamos seis senhas erradas seguidas: depois de cinco falhas a conta é bloqueada, e aí até a senha certa é recusada, com a mesma mensagem genérica. A mensagem genérica reduz a informação disponível para enumerar usuários. O bloqueio é defesa, mas também pode ser usado para negar serviço a contas alheias, e a RFC 9700 desaconselha o login por senha direta, o ROPC."
 
 ### Slide 12: MFA, níveis 1 e 2
 
@@ -128,7 +128,7 @@ O texto entre aspas é a fala sugerida. As indicações entre colchetes são ori
 
 **FALA**
 
-"O nível 3 pergunta se a garantia de autenticação chega ao token. Sem ajuste, o `acr` do broker fica em 1 mesmo com MFA, então quem consome o token não sabe que houve segundo fator. Para resolver, mapeamos níveis de garantia na origem, de modo que o OTP leva a carla ao `acr` 2, e no broker importamos esse `acr` e o repassamos como o claim `acr_origem`. O resultado é direto: o token da ana traz `acr_origem` 1 e o da carla traz 2. Em uma federação, a MFA nasce na origem, mas a decisão de acesso é do broker e da API, então o sinal de que houve MFA precisa ser transportado de forma explícita até o token. Isso se relaciona com os níveis AAL do NIST."
+"O nível 3 pergunta se a garantia de autenticação chega ao token. Sem ajuste, o `acr` do broker fica em 1 mesmo com MFA, então quem consome o token não sabe que houve segundo fator. Para resolver, mapeamos níveis de garantia na origem, de modo que o OTP leva a carla ao `acr` 2, e no broker importamos esse `acr` e o repassamos como o claim `acr_origem`. O resultado é direto: o token da ana traz `acr_origem` 1 e o da carla traz 2. Em uma federação, a MFA nasce na origem, mas a decisão de acesso é do broker e da API, então o sinal de que houve MFA precisa ser transportado de forma explícita até o token. Esses valores são definidos no laboratório e não demonstram, por si, conformidade com os níveis AAL do NIST."
 
 ### Slide 14: STRIDE e conceitos
 
@@ -136,7 +136,7 @@ O texto entre aspas é a fala sugerida. As indicações entre colchetes são ori
 
 **FALA**
 
-"Como ponte com o Trabalho 2, modelamos o fluxo federado com STRIDE, uma ameaça por categoria. Spoofing é o reuso do `code`, testado no C2 e C3. Tampering e Elevation são a adulteração do token e o `alg none`, testados no C1. Repudiation é mitigado pelos eventos que habilitamos. Information Disclosure é o excesso de dados federados, tratado pela minimização na Parte A. E Denial of Service é o bloqueio de contas, testado no C7."
+"Como ponte com o Trabalho 2, modelamos o fluxo federado com STRIDE, uma ameaça por categoria. Spoofing é o reuso do `code`, testado no C2 e C3. Tampering e Elevation são a adulteração do token e o `alg none`, testados no C1. Os eventos habilitados ajudam na rastreabilidade, mas não garantem não repúdio por si só. Information Disclosure é o excesso de dados federados, tratado pela minimização na Parte A. E Denial of Service é o bloqueio de contas, testado no C7."
 
 ### Slide 15: Conclusão
 

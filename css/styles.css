@@ -409,6 +409,31 @@ html, body {
 .cola-section[data-hidden="true"] h2::after { content: " · oculto na rota curta"; font-size: 14px; color: var(--apm-muted); }
 .cola-error { color: var(--apm-orange); font-size: 18px; padding: 24px; border: 1px solid var(--apm-border); border-radius: 12px; }
 
+/* Teleprompter: uma fala por vez, sem misturar instruções de bastidor. */
+.prompt-content, .prompt-speaker { display: none; }
+.prompt-controls[hidden] { display: none; }
+.prompt-mode { background: #090f19; color: #fff; }
+.prompt-mode .cola-wrap { max-width: 1100px; padding: 24px 28px 35vh; }
+.prompt-mode .cola-head { position: sticky; top: 0; z-index: 4; background: #090f19; padding: 12px 0; }
+.prompt-mode .cola-head h1 { font-size: 22px; }
+.prompt-controls { position: sticky; top: 70px; z-index: 3; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; background: #172233; border-radius: 12px; }
+.prompt-controls button:disabled { opacity: .4; }
+.prompt-controls label { display: flex; gap: 8px; align-items: center; }
+.prompt-mode .cola-intro, .prompt-mode .cola-toc, .prompt-mode .cola-section { display: none; }
+.prompt-mode .cola-section.prompt-current { display: block; padding-top: 36px; }
+.prompt-mode .cola-section h2 { font-size: 25px; }
+.prompt-mode .cola-meta, .prompt-mode .cola-md { display: none; }
+.prompt-mode .prompt-speaker { display: block; color: #ffcd80; font-size: 20px; margin: 12px 0 28px; }
+.prompt-mode .prompt-content { display: block; }
+.fala-label { font-size: 15px; letter-spacing: .1em; font-weight: 700; color: #62dfd0; margin-bottom: 18px; }
+.fala-texto { font-size: var(--prompt-size, 36px); line-height: 1.55; font-weight: 500; color: #fff; }
+.fala-texto p { margin: 0; }
+@media (max-width: 720px) {
+  .prompt-mode .cola-wrap { padding: 12px 18px 35vh; }
+  .prompt-controls { top: 60px; }
+  .fala-texto { font-size: min(var(--prompt-size, 36px), 8vw); }
+}
+
 @media (max-width: 720px) { .cola-toc { columns: 1; } }
 
 @media print {

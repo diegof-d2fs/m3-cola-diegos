@@ -18,9 +18,19 @@
     <div class="cola-head cola-no-print">
       <h1>Roteiro do apresentador</h1>
       <div class="cola-actions">
+        <button class="cola-btn" id="btn-prompt" aria-pressed="false">Modo teleprompter</button>
         <button class="cola-btn" id="btn-print">Imprimir</button>
         <a class="cola-btn" href="slides.html">Abrir apresentação</a>
       </div>
+    </div>
+    <div id="prompt-controls" class="prompt-controls cola-no-print" hidden>
+      <button class="cola-btn" id="prompt-prev">← Anterior</button>
+      <span id="prompt-count" aria-live="polite"></span>
+      <button class="cola-btn" id="prompt-next">Próximo →</button>
+      <button class="cola-btn" id="prompt-smaller" aria-label="Diminuir fonte">A−</button>
+      <button class="cola-btn" id="prompt-larger" aria-label="Aumentar fonte">A+</button>
+      <button class="cola-btn" id="prompt-scroll" aria-pressed="false">▶ Rolar</button>
+      <label>Velocidade <input id="prompt-speed" type="range" min="1" max="8" value="3" aria-label="Velocidade da rolagem"></label>
     </div>
     <main id="cola"><p class="cola-intro">Carregando roteiro…</p></main>
   </div>
